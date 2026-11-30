@@ -8,11 +8,11 @@
 		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>fr.educ</groupId>
-	<artifactId>site-educatif</artifactId>
+	<groupId>fr.lisio</groupId>
+	<artifactId>lisio</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>LISIO</name>
+	<description>Cours et exercices de mathématiques, du CP à la Terminale</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -52,6 +52,14 @@
 		<dependency>
 			<groupId>org.webjars</groupId>
 			<artifactId>webjars-locator-lite</artifactId>
+		</dependency>
+
+		<!-- confort de développement : redémarrage automatique et pas de cache des templates ; absent du .jar final -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
 		</dependency>
 
 		<dependency>

@@ -1,8 +1,8 @@
-# site-educatif
+# LISIO
 
-Site de cours de DevOps et MLOps, construit comme un service de production : Java 25, Spring Boot 4, pages
-rendues côté serveur avec Thymeleaf, tests automatisés, puis conteneurisation, CI/CD, supervision et un service de
-recommandation par machine learning.
+**LISIO** est un site de cours et d'exercices de mathématiques, du primaire au lycée, construit comme un service
+de production : Java 25, Spring Boot 4, pages rendues côté serveur avec Thymeleaf, tests automatisés, puis
+conteneurisation, CI/CD, supervision et un service de recommandation par machine learning.
 
 ## Choix d'architecture
 
@@ -27,7 +27,8 @@ Prérequis : un JDK 25. Maven n'est pas nécessaire : le Maven Wrapper (`./mvnw`
 
 - [x] Squelette Spring Boot, page d'accueil Thymeleaf + Bootstrap, tests (contexte complet et tranche web)
 - [ ] Données : PostgreSQL, migrations Flyway, cours et leçons, tests avec Testcontainers
-- [ ] Élèves et quiz : Spring Security, quiz avec htmx, journal des événements
+- [ ] Élèves et exercices : Spring Security, exercices corrigés avec htmx, formules affichées avec KaTeX,
+  journal des événements (données minimales et pseudonymisées : les élèves sont mineurs)
 - [ ] Docker, CI/CD GitHub Actions (tests, image testée, scan de sécurité, publication)
 - [ ] Supervision : Actuator, Prometheus, Grafana
-- [ ] Service de recommandation (MLOps) : données versionnées, MLflow, porte qualité, surveillance de la dérive
+- [ ] Service de recommandation de l'exercice suivant (MLOps) : données versionnées, MLflow, porte qualité, surveillance de la dérive

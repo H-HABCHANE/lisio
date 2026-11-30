@@ -3,17 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${titre}">Site éducatif</title>
+    <title th:text="|LISIO · ${titre}|">LISIO</title>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/dist/css/bootstrap.min.css}">
 </head>
 <body>
+<nav class="navbar bg-primary" data-bs-theme="dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">LISIO</a>
+    </div>
+</nav>
 <main class="container py-5">
     <h1 class="mb-4" th:text="${titre}">Titre</h1>
-    <p class="lead">Des cours courts et pratiques, avec des quiz pour vérifier ce que vous avez compris.</p>
+    <p class="lead">Des leçons courtes et des exercices corrigés, pour progresser à son rythme du primaire au lycée.</p>
 
-    <h2 class="h4 mt-5">Les cours</h2>
+    <h2 class="h4 mt-5">Les niveaux</h2>
     <ul class="list-group">
-        <li class="list-group-item" th:each="nom : ${cours}" th:text="${nom}">Nom du cours</li>
+        <li class="list-group-item" th:each="niveau : ${niveaux}" th:text="${niveau}">Niveau</li>
     </ul>
 </main>
 </body>

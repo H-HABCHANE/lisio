@@ -1,4 +1,4 @@
-package fr.educ.site.accueil;
+package fr.lisio.accueil;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -19,11 +19,12 @@ class AccueilControllerTest {
     private MockMvc mockMvc;
 
     @Test
-    void laPageDAccueilAfficheLesCours() throws Exception {
+    void laPageDAccueilAfficheLesNiveaux() throws Exception {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("accueil"))
-                .andExpect(content().string(containsString("Apprendre le DevOps et le MLOps")))
-                .andExpect(content().string(containsString("Kubernetes")));
+                .andExpect(content().string(containsString("LISIO")))
+                .andExpect(content().string(containsString("Les maths, du CP à la Terminale")))
+                .andExpect(content().string(containsString("Collège")));
     }
 }

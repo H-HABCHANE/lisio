@@ -1,4 +1,4 @@
-package fr.educ.site.accueil;
+package fr.lisio.accueil;
 
 import java.util.List;
 
@@ -12,9 +12,9 @@ public class AccueilController {
 
     @GetMapping("/")
     public String accueil(Model model) {
-        model.addAttribute("titre", "Apprendre le DevOps et le MLOps");
+        model.addAttribute("titre", "Les maths, du CP à la Terminale");
         // Contenu provisoire : il viendra de la base de données en phase 2
-        model.addAttribute("cours", List.of("Docker", "Kubernetes", "CI/CD avec GitHub Actions", "MLOps avec MLflow"));
+        model.addAttribute("niveaux", List.of("Primaire (CP – CM2)", "Collège (6e – 3e)", "Lycée (2de – Terminale)"));
         return "accueil"; // → src/main/resources/templates/accueil.html
     }
 }
