@@ -1,0 +1,22 @@
+# Base de données de DÉVELOPPEMENT de LISIO (en production, la base sera gérée à part).
+# Les mots de passe viennent du fichier .env (non versionné) : copier .env.exemple en .env.
+name: lisio
+services:
+  postgres:
+    image: postgres:18-alpine          # version majeure fixée, image légère
+    environment:
+      POSTGRES_DB: lisio
+      POSTGRES_USER: lisio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
+    ports:
+      - "127.0.0.1:5432:5432"          # accessible seulement depuis ce PC
+    volumes:
+      - lisio-db:/var/lib/postgresql   # les données survivent à la suppression du conteneur
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lisio -d lisio"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  lisio-db:
