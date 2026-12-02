@@ -1,25 +1,19 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="|LISIO · ${titre}|">LISIO</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/dist/css/bootstrap.min.css}">
-</head>
+<head th:replace="~{fragments :: tete(${titre})}"></head>
 <body>
-<nav class="navbar bg-primary" data-bs-theme="dark">
-    <div class="container">
-        <a class="navbar-brand fw-bold" th:href="@{/}">LISIO</a>
-    </div>
-</nav>
+<nav th:replace="~{fragments :: navigation}"></nav>
 <main class="container py-5">
     <h1 class="mb-4" th:text="${titre}">Titre</h1>
     <p class="lead">Des leçons courtes et des exercices corrigés, pour progresser à son rythme du primaire au lycée.</p>
 
-    <h2 class="h4 mt-5">Les niveaux</h2>
-    <ul class="list-group">
-        <li class="list-group-item" th:each="niveau : ${niveaux}" th:text="${niveau}">Niveau</li>
-    </ul>
+    <section class="mt-5" th:each="cycle : ${cycles}">
+        <h2 class="h4" th:text="${cycle.value[0].nomCycle}">Cycle</h2>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-primary" th:each="niveau : ${cycle.value}"
+               th:href="@{/niveaux/{code}(code=${niveau.code})}" th:text="${niveau.nom}">Niveau</a>
+        </div>
+    </section>
 </main>
 </body>
 </html>

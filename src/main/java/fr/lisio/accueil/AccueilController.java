@@ -1,20 +1,33 @@
 package fr.lisio.accueil;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-/** Page d'accueil : le contrôleur prépare les données, Thymeleaf fabrique la page HTML. */
+import fr.lisio.contenu.Niveau;
+import fr.lisio.contenu.NiveauRepository;
+
+/** Page d'accueil : les niveaux, lus en base et regroupés par cycle (primaire, collège, lycée). */
 @Controller
 public class AccueilController {
 
+    private final NiveauRepository niveaux;
+
+    AccueilController(NiveauRepository niveaux) { // injection par le constructeur : Spring fournit le repository
+        this.niveaux = niveaux;
+    }
+
     @GetMapping("/")
     public String accueil(Model model) {
+        Map<String, List<Niveau>> parCycle = niveaux.findAllByOrderByOrdreAsc().stream()
+                .collect(Collectors.groupingBy(Niveau::getCycle, LinkedHashMap::new, Collectors.toList()));
         model.addAttribute("titre", "Les maths, du CP à la Terminale");
-        // Contenu provisoire : il viendra de la base de données en phase 2
-        model.addAttribute("niveaux", List.of("Primaire (CP – CM2)", "Collège (6e – 3e)", "Lycée (2de – Terminale)"));
-        return "accueil"; // → src/main/resources/templates/accueil.html
+        model.addAttribute("cycles", parCycle);
+        return "accueil";
     }
 }

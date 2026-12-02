@@ -30,6 +30,13 @@ public class Niveau {
         // exigé par JPA, qui crée l'objet puis le remplit avec la ligne lue
     }
 
+    public Niveau(String code, String nom, String cycle, short ordre) {
+        this.code = code;
+        this.nom = nom;
+        this.cycle = cycle;
+        this.ordre = ordre;
+    }
+
     public Long getId() {
         return id;
     }
@@ -48,5 +55,14 @@ public class Niveau {
 
     public short getOrdre() {
         return ordre;
+    }
+
+    /** Nom du cycle tel qu'il est affiché sur le site. */
+    public String getNomCycle() {
+        return switch (cycle) {
+            case "primaire" -> "Primaire (CP – CM2)";
+            case "college" -> "Collège (6e – 3e)";
+            default -> "Lycée (2de – Terminale)";
+        };
     }
 }

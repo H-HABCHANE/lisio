@@ -66,6 +66,12 @@
 			<artifactId>bootstrap</artifactId>
 			<version>5.3.7</version>
 		</dependency>
+		<!-- KaTeX : affiche les formules mathématiques écrites en LaTeX (fractions, racines...) -->
+		<dependency>
+			<groupId>org.webjars.npm</groupId>
+			<artifactId>katex</artifactId>
+			<version>0.16.22</version>
+		</dependency>
 		<!-- permet d'écrire /webjars/bootstrap/... sans le numéro de version dans les pages -->
 		<dependency>
 			<groupId>org.webjars</groupId>

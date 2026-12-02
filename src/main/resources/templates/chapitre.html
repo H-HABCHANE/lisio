@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: tete(${chapitre.titre})}"></head>
+<body>
+<nav th:replace="~{fragments :: navigation}"></nav>
+<main class="container py-5" id="contenu">
+    <nav aria-label="fil d'Ariane">
+        <a th:href="@{/}">Accueil</a> ›
+        <a th:href="@{/niveaux/{code}(code=${niveau.code})}" th:text="${niveau.nom}">Niveau</a> ›
+        <span th:text="${chapitre.titre}">Chapitre</span>
+    </nav>
+    <h1 class="my-4" th:text="${chapitre.titre}">Chapitre</h1>
+
+    <article class="mb-5" th:each="lecon : ${lecons}" th:id="${lecon.slug}">
+        <h2 class="h4" th:text="${lecon.titre}">Leçon</h2>
+        <!-- th:text échappe le texte (aucun HTML injecté) ; KaTeX transforme ensuite les formules \( \) et \[ \] -->
+        <p th:each="paragraphe : ${lecon.paragraphes}" th:text="${paragraphe}">Paragraphe</p>
+    </article>
+</main>
+<link rel="stylesheet" th:href="@{/webjars/katex/dist/katex.min.css}">
+<script th:src="@{/webjars/katex/dist/katex.min.js}"></script>
+<script th:src="@{/webjars/katex/dist/contrib/auto-render.min.js}"></script>
+<script>
+    renderMathInElement(document.getElementById("contenu"), {
+        delimiters: [
+            {left: "\\[", right: "\\]", display: true},
+            {left: "\\(", right: "\\)", display: false}
+        ]
+    });
+</script>
+</body>
+</html>

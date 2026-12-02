@@ -1,5 +1,7 @@
 package fr.lisio.contenu;
 
+import java.util.List;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -36,6 +38,14 @@ public class Lecon {
     protected Lecon() {
     }
 
+    public Lecon(Chapitre chapitre, String slug, String titre, String contenu, short ordre) {
+        this.chapitre = chapitre;
+        this.slug = slug;
+        this.titre = titre;
+        this.contenu = contenu;
+        this.ordre = ordre;
+    }
+
     public Long getId() {
         return id;
     }
@@ -58,5 +68,10 @@ public class Lecon {
 
     public short getOrdre() {
         return ordre;
+    }
+
+    /** Le contenu découpé en paragraphes (séparés par une ligne vide), affichés sans HTML brut : pas d'injection. */
+    public List<String> getParagraphes() {
+        return List.of(contenu.strip().split("\\n\\s*\\n"));
     }
 }

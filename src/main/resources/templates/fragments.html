@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<!-- Morceaux communs à toutes les pages : écrits une fois, réutilisés partout (th:replace) -->
+<head th:fragment="tete(titre)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|LISIO · ${titre}|">LISIO</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/dist/css/bootstrap.min.css}">
+</head>
+<body>
+<nav th:fragment="navigation" class="navbar bg-primary" data-bs-theme="dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">LISIO</a>
+    </div>
+</nav>
+</body>
+</html>

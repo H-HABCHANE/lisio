@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: tete('Page introuvable')}"></head>
+<body>
+<nav th:replace="~{fragments :: navigation}"></nav>
+<main class="container py-5">
+    <h1>Page introuvable</h1>
+    <p>Ce niveau ou ce chapitre n'existe pas (encore).</p>
+    <a class="btn btn-primary" th:href="@{/}">Retour à l'accueil</a>
+</main>
+</body>
+</html>

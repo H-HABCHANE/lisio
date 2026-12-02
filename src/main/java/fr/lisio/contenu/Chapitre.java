@@ -34,6 +34,13 @@ public class Chapitre {
     protected Chapitre() {
     }
 
+    public Chapitre(Niveau niveau, String slug, String titre, short ordre) {
+        this.niveau = niveau;
+        this.slug = slug;
+        this.titre = titre;
+        this.ordre = ordre;
+    }
+
     public Long getId() {
         return id;
     }
