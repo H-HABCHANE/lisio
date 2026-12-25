@@ -55,7 +55,7 @@ dans le code détectent-ils ? Il ne modifie jamais le dépôt, un développeur r
 ## Livraison
 
 `docker build -t lisio .` construit une seule image (interface comprise), sans compilateur ni droits d'administration.
-À chaque pull request, GitHub Actions lance les tests Java, Angular et de l'agent, construit l'image, l'essaie comme un
+À chaque envoi, GitHub Actions lance les tests Java, Angular et de l'agent, construit l'image, l'essaie comme un
 client ([`scripts/essai_image.sh`](scripts/essai_image.sh)), puis bloque toute faille critique corrigeable (Trivy).
 
 ## Avancement
