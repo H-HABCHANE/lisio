@@ -73,11 +73,16 @@ export class App {
     const lecon = this.enCours();
     const valeurs = this.saisie.getRawValue();
     // En cas de refus, la saisie reste à l'écran : rien n'est perdu
-    this.lancer(lecon ? this.api.modifier(lecon.id, valeurs) : this.api.creer(chapitre, valeurs), (recue) => {
-      this.lecons.update((l) => [...l.filter((x) => x.id !== recue.id), recue].sort((a, b) => a.ordre - b.ordre));
-      this.nouvelle();
-      this.info.set(`« ${recue.titre} » est enregistrée.`);
-    });
+    this.lancer(
+      lecon ? this.api.modifier(lecon.id, valeurs) : this.api.creer(chapitre, valeurs),
+      (recue) => {
+        this.lecons.update((l) =>
+          [...l.filter((x) => x.id !== recue.id), recue].sort((a, b) => a.ordre - b.ordre),
+        );
+        this.nouvelle();
+        this.info.set(`« ${recue.titre} » est enregistrée.`);
+      },
+    );
   }
 
   protected supprimer(lecon: Lecon): void {
@@ -93,8 +98,14 @@ export class App {
     this.info.set('');
     this.occupe.set(true);
     appel.subscribe({
-      next: (v) => { this.occupe.set(false); suite(v); },
-      error: (e: HttpErrorResponse) => { this.occupe.set(false); this.erreur.set(raison(e)); },
+      next: (v) => {
+        this.occupe.set(false);
+        suite(v);
+      },
+      error: (e: HttpErrorResponse) => {
+        this.occupe.set(false);
+        this.erreur.set(raison(e));
+      },
     });
   }
 }
