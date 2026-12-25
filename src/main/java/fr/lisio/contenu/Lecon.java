@@ -70,6 +70,12 @@ public class Lecon {
         return ordre;
     }
 
+    /** Remplace le titre et le texte. Le slug ne change pas : les liens déjà partagés restent valables. */
+    public void modifier(String titre, String contenu) {
+        this.titre = titre;
+        this.contenu = contenu;
+    }
+
     /** Le contenu découpé en paragraphes (séparés par une ligne vide), affichés sans HTML brut : pas d'injection. */
     public List<String> getParagraphes() {
         return List.of(contenu.strip().split("\\n\\s*\\n"));

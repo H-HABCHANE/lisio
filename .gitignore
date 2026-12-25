@@ -34,3 +34,8 @@ build/
 
 ### Secrets locaux ###
 .env
+
+### Interface Angular ###
+interface/node_modules/
+interface/dist/
+interface/.angular/
