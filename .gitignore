@@ -39,3 +39,8 @@ build/
 interface/node_modules/
 interface/dist/
 interface/.angular/
+
+### Agent de tests ###
+agent-tests/outils/
+agent-tests/propositions/
+__pycache__/

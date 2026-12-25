@@ -1,0 +1,7 @@
+.git
+.env
+target
+interface/node_modules
+interface/dist
+interface/.angular
+agent-tests

@@ -1,0 +1,51 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25, cache: maven }
+      - name: Tests Java (vrai PostgreSQL avec Testcontainers)
+        run: ./mvnw -B verify
+
+  interface:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: interface }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm, cache-dependency-path: interface/package-lock.json }
+      - run: npm ci
+      - name: Tests Angular
+        run: npx ng test --watch=false
+      - name: Construction
+        run: npx ng build
+
+  agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tests de l'agent (sans modèle)
+        run: cd agent-tests && python3 -m unittest -v
+
+  image:
+    needs: [java, interface]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t lisio:ci .
+      - name: Essayer l'image comme un client
+        run: scripts/essai_image.sh lisio:ci
+      - name: Scan de sécurité (bloque les failles critiques corrigeables)
+        run: >
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image
+          --severity CRITICAL --ignore-unfixed --exit-code 1 --no-progress lisio:ci
