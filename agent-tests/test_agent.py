@@ -77,8 +77,8 @@ class AgentTest(unittest.TestCase):
 
     def test_decrit_une_fois_chaque_ligne_mal_testee(self):
         m = "<mutation><lineNumber>2</lineNumber><description>{}</description></mutation>"
-        mutants = list(a.ET.fromstring(f"<m>{m.format('un')}{m.format('deux')}</m>"))
-        self.assertEqual(a.decrire(mutants, "a\n  b;\n"), ["ligne `b;` : un"])
+        mutants = list(a.ET.fromstring(f"<m>{m.format('changed conditional boundary')}{m.format('deux')}</m>"))
+        self.assertEqual(a.decrire(mutants, "a\n  b;\n"), ["ligne `b;` : teste la valeur exacte de la limite"])
 
     def test_un_fichier_qui_ne_compile_pas_rate_tous_ses_mutants(self):
         vide = {"classe": "A", "echecs": {}, "compile": False, "tests": 0, "reussis": 0, "detectes": 0, "mutants": 0}

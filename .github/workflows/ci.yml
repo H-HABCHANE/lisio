@@ -43,6 +43,8 @@ jobs:
       - name: Essayer l'image comme un client
         run: scripts/essai_image.sh lisio:ci
       - name: Scan de sécurité (bloque les failles critiques corrigeables)
-        run: >
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image
-          --severity CRITICAL --ignore-unfixed --exit-code 1 --no-progress lisio:ci
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/sortie" aquasec/trivy:latest image \
+            --severity CRITICAL --ignore-unfixed --no-progress --format json --output /sortie/trivy.json lisio:ci
+          jq -r '.Results[]?.Vulnerabilities[]? | "::error::\(.VulnerabilityID) \(.PkgName) \(.InstalledVersion), corrigée en \(.FixedVersion)"' trivy.json | sort -u | tee failles.txt
+          test ! -s failles.txt

@@ -99,12 +99,24 @@ def lire_junit(xml: str) -> tuple[int, dict[str, str]]:
     return len(cas), echecs
 
 
+# Descriptions de PIT, dites comme une consigne de test
+CONSIGNES = (
+    (r"changed conditional boundary", "teste la valeur exacte de la limite"),
+    (r"with false$", "teste une entrée qui rend cette condition vraie"),
+    (r"with true$", "teste une entrée qui rend cette condition fausse"),
+    (r"negated conditional", "teste une entrée qui rend cette condition vraie, et une autre fausse"),
+    (r"replaced .*return|removed call|[Rr]eplaced .* with|[Cc]hanged increment", "vérifie la valeur exacte obtenue"),
+)
+
+
 def decrire(mutants: list[ET.Element], source: str) -> list[str]:
     """Une ligne par endroit du code mal testé, avec le code concerné : c'est ce que le modèle sait exploiter."""
     lignes = source.splitlines()
     par_ligne: dict[int, str] = {}
     for m in mutants:
-        par_ligne.setdefault(int(m.findtext("lineNumber")), m.findtext("description"))
+        description = m.findtext("description")
+        consigne = next((c for motif, c in CONSIGNES if re.search(motif, description)), description)
+        par_ligne.setdefault(int(m.findtext("lineNumber")), consigne)
     return [f"ligne `{lignes[n - 1].strip()}` : {d}" for n, d in sorted(par_ligne.items())]
 
 
@@ -176,9 +188,9 @@ def ecrire_tests(fichier: Path, graine: int = 1) -> list[tuple[str, Essai]]:
         if essai.tests and not essai.echecs and not essai.survivants:
             break
         if essai.tests and not essai.echecs:
-            retour = ("Tous les tests réussissent, mais ces modifications du code ne sont détectées par aucun test :\n"
+            retour = ("Tous les tests réussissent, mais ces lignes ne sont pas assez testées. Ajoute un test pour chacune :\n"
                       + "\n".join(f"- {x}" for x in essai.survivants[:6])
-                      + "\nGarde les tests utiles, remplace les tests répétés par des tests qui les détectent.")
+                      + "\nGarde les autres tests utiles et supprime ceux qui se répètent.")
         elif essai.erreurs or not essai.tests:
             retour = f"Ce fichier ne convient pas :\n{essai.erreurs or 'aucun test trouvé'}"
         else:
