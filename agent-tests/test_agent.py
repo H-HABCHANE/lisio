@@ -81,9 +81,11 @@ class AgentTest(unittest.TestCase):
         self.assertEqual(a.decrire(mutants, "a\n  b;\n"), ["ligne `b;` : teste la valeur exacte de la limite"])
 
     def test_un_fichier_qui_ne_compile_pas_rate_tous_ses_mutants(self):
-        vide = {"classe": "A", "echecs": {}, "compile": False, "tests": 0, "reussis": 0, "detectes": 0, "mutants": 0}
-        bon = {**vide, "compile": True, "tests": 4, "reussis": 4, "detectes": 8, "mutants": 10}
-        b = bilan([vide, bon])
+        vide = {"classe": "A", "echecs": {}, "compile": False, "tests": 0, "reussis": 0, "detectes": 0, "mutants": 0,
+                "etape": "premier"}
+        bon = {**vide, "compile": True, "tests": 4, "reussis": 4, "detectes": 8, "mutants": 10, "etape": "final"}
+        self.assertEqual((bilan([vide, bon], "premier")["detectes"], bilan([vide, bon], "premier")["mutants"]), (0, 10))
+        b = bilan([{**vide, "etape": "final"}, bon], "final")
         self.assertEqual((b["detectes"], b["mutants"], b["tous_verts"], b["compilent"]), (8, 20, 1, 1))
 
 

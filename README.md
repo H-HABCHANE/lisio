@@ -50,7 +50,8 @@ L'interface a été écrite en Angular 21 puis passée en version 22 : ce qui a 
 
 [`agent-tests/`](agent-tests/README.md) : un petit modèle de langage, sur le PC du développeur, écrit des tests JUnit, les
 compile, les lance dans un conteneur isolé et se corrige. Ses tests sont ensuite notés : combien d'erreurs ajoutées exprès
-dans le code détectent-ils ? Il ne modifie jamais le dépôt, un développeur relit.
+dans le code détectent-ils ? Sur 4 classes : 36 tests justes sur 51, mais 22 % des erreurs détectées seulement. Le contrôle
+compte donc plus que le modèle. L'agent ne modifie jamais le dépôt, un développeur relit.
 
 ## Livraison
 
