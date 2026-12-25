@@ -1,0 +1,56 @@
+<header>
+  <h1>LISIO, espace enseignant</h1>
+  @if (session.entete()) { <button type="button" (click)="deconnecter()">Se déconnecter</button> }
+</header>
+<main>
+  @if (erreur()) { <p role="alert" class="erreur">{{ erreur() }}</p> }
+  @if (info()) { <p role="status" class="info">{{ info() }}</p> }
+
+  @if (!session.entete()) {
+    <form [formGroup]="connexion" (ngSubmit)="connecter()">
+      <label for="mdp">Mot de passe</label>
+      <input id="mdp" type="password" formControlName="motDePasse" autocomplete="current-password" />
+      <button [disabled]="connexion.invalid || occupe()">Se connecter</button>
+    </form>
+  } @else {
+    <div class="choix">
+      <label for="niveau">Niveau</label>
+      <select id="niveau" #n (change)="choisirNiveau(n.value)">
+        <option value="">Choisir…</option>
+        @for (niveau of niveaux(); track niveau.code) { <option [value]="niveau.code">{{ niveau.nom }}</option> }
+      </select>
+      <label for="chapitre">Chapitre</label>
+      <select id="chapitre" #c [disabled]="!chapitres().length" (change)="choisirChapitre(c.value ? +c.value : null)">
+        <option value="">Choisir…</option>
+        @for (ch of chapitres(); track ch.id) { <option [value]="ch.id">{{ ch.titre }}</option> }
+      </select>
+    </div>
+
+    @if (chapitre() !== null) {
+      <ul>
+        @for (lecon of lecons(); track lecon.id) {
+          <li>
+            <span>{{ lecon.titre }} <small>({{ lecon.minutes }} min)</small></span>
+            <button type="button" (click)="modifier(lecon)">Modifier</button>
+            @if (aSupprimer() === lecon.id) {
+              <button type="button" class="danger" [disabled]="occupe()" (click)="supprimer(lecon)">Confirmer la suppression</button>
+              <button type="button" (click)="aSupprimer.set(null)">Annuler</button>
+            } @else {
+              <button type="button" (click)="aSupprimer.set(lecon.id)">Supprimer</button>
+            }
+          </li>
+        } @empty { <li>Aucune leçon dans ce chapitre.</li> }
+      </ul>
+
+      <form [formGroup]="saisie" (ngSubmit)="enregistrer()">
+        <h2>{{ enCours() ? 'Modifier la leçon' : 'Nouvelle leçon' }}</h2>
+        <label for="titre">Titre</label>
+        <input id="titre" formControlName="titre" maxlength="150" />
+        <label for="contenu">Texte (formules entre \( et \))</label>
+        <textarea id="contenu" formControlName="contenu" rows="10"></textarea>
+        <button [disabled]="saisie.invalid || occupe()">Enregistrer</button>
+        @if (enCours()) { <button type="button" (click)="nouvelle()">Annuler</button> }
+      </form>
+    }
+  }
+</main>
